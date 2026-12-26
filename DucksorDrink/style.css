@@ -525,3 +525,95 @@ body {
         transition-duration: .15s;
     }
 }
+/* =========================================
+   MOBILE PORTRAIT OPTIMIZATION
+   Alleen mobiele weergave aanpassen
+   ========================================= */
+
+@media screen and (max-width: 600px) and (orientation: portrait) {
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        overflow: hidden;
+    }
+
+    .game {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .header {
+        flex-shrink: 0;
+        padding: 18px 10px 8px;
+    }
+
+    .header h1 {
+        font-size: clamp(23px, 7vw, 32px);
+        letter-spacing: 3px;
+    }
+
+    .header p {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .table {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        overflow: visible;
+    }
+
+    .deck-scene {
+        width: 155px;
+        height: 220px;
+    }
+
+    .deck-info {
+        top: calc(100% + 35px);
+    }
+
+    .draw-scene {
+        padding: 10px;
+    }
+
+    .draw-card {
+        width: min(78vw, 340px);
+        height: min(52dvh, 430px);
+    }
+
+    .controls {
+        flex-shrink: 0;
+        width: min(380px, 90%);
+        padding: 10px 0 max(18px, env(safe-area-inset-bottom));
+        gap: 12px;
+    }
+
+    .shuffle-button {
+        min-height: 48px;
+        min-width: 220px;
+        padding: 12px 24px;
+    }
+
+    .instruction {
+        font-size: 10px;
+        line-height: 1.5;
+        padding: 0 8px;
+    }
+
+    .finished {
+        width: calc(100% - 30px);
+        max-width: 400px;
+        padding: 22px 16px;
+    }
+
+    .finished h2 {
+        font-size: 25px;
+    }
+}
