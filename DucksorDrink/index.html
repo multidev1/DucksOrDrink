@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#10101e">
+
+    <title>Ducks or Drink</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game">
+
+        <header class="header">
+            <h1>DUCKS OR DRINK</h1>
+            <p>Shuffle the deck. Take your chance.</p>
+        </header>
+
+        <section class="table">
+
+            <div class="table-light"></div>
+
+            <!-- KAARTENSTAPEL -->
+
+            <div class="deck-scene" id="deckScene">
+
+                <div class="deck-stack" id="deckStack">
+                    <!-- 50 kaarten worden door JavaScript aangemaakt -->
+                </div>
+
+                <div class="deck-shadow"></div>
+
+                <div class="deck-info">
+                    <span id="deckLabel">READY TO PLAY</span>
+                    <span id="deckCount">50 CARDS</span>
+                </div>
+
+            </div>
+
+            <!-- GETROKKEN KAART -->
+
+            <div class="draw-scene hidden" id="drawScene">
+
+                <div class="draw-card" id="drawCard">
+
+                    <div class="draw-card-inner" id="drawCardInner">
+
+                        <div class="draw-face draw-back">
+                            <img src="cards/back.png" alt="Ducks or Drink">
+                        </div>
+
+                        <div class="draw-face draw-front">
+                            <img id="currentCardImage"
+                                 src=""
+                                 alt="Opdrachtkaart">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ANIMATIELAAG -->
+
+            <div class="flight-layer" id="flightLayer"></div>
+
+            <!-- EINDE -->
+
+            <div class="finished hidden" id="finished">
+                <h2>DECK COMPLETED!</h2>
+                <p>All 50 challenges have been played.</p>
+                <p>Shuffle again to start a new round.</p>
+            </div>
+
+        </section>
+
+        <footer class="controls">
+
+            <div class="progress">
+
+                <div class="progress-text">
+                    <span>CARDS REMAINING</span>
+                    <strong id="remainingCards">50</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+            </div>
+
+            <button id="shuffleButton" class="shuffle-button">
+                <span>↻</span> SHUFFLE DECK
+            </button>
+
+            <p class="instruction" id="instruction">
+                PRESS SHUFFLE TO BEGIN
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
