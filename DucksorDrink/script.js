@@ -8,11 +8,17 @@
 
 const TOTAL_CARDS = 61;
 
+const SPECIAL_CARDS = [50, 51, 52, 53, 54];
+
 const CARD_BACK = "cards/back.png";
 
 const SHUFFLE_DURATION = 1800;
 const FLIGHT_DURATION = 650;
 const FLIP_DURATION = 1000;
+
+// Tijd dat een speciale kaart volledig zichtbaar blijft
+// voordat het volledige deck automatisch opnieuw schudt.
+const SPECIAL_CARD_DISPLAY_DURATION = 1500;
 
 
 // =============================================
@@ -66,6 +72,17 @@ let isShuffling = false;
 let isAnimating = false;
 let isReady = false;
 let isFinished = false;
+
+
+// =============================================
+// CONTROLEREN OF KAART SPECIAAL IS
+// =============================================
+
+function isSpecialCard(cardNumber) {
+
+    return SPECIAL_CARDS.includes(cardNumber);
+
+}
 
 
 // =============================================
@@ -340,7 +357,7 @@ function animateShuffle() {
 
 
 // =============================================
-// NIEUWE RONDE
+// NIEUWE RONDE / AUTOMATISCHE HERSCHUDDING
 // =============================================
 
 async function shuffleDeck() {
@@ -379,7 +396,7 @@ async function shuffleDeck() {
 
     flightLayer.innerHTML = "";
 
-    // 50 nieuwe kaartnummers.
+    // Alle 61 kaarten opnieuw opbouwen.
 
     const cards = [];
 
@@ -389,7 +406,7 @@ async function shuffleDeck() {
 
     }
 
-    // Willekeurig schudden.
+    // Volledig willekeurig schudden.
 
     shuffledCards = shuffleArray(cards);
 
@@ -422,6 +439,46 @@ async function shuffleDeck() {
 
     instruction.textContent =
         "CLICK THE DECK TO DRAW YOUR FIRST CARD";
+
+}
+
+
+// =============================================
+// SPECIALE KAART AFHANDELEN
+// =============================================
+
+async function handleSpecialCard(cardNumber) {
+
+    console.log(
+        `[DUCKS OR DRINK] Speciale kaart ${cardNumber} getrokken.`
+    );
+
+    // Kaart blijft volledig zichtbaar.
+
+    instruction.textContent =
+        "SPECIAL CARD! NEW SHUFFLE INCOMING...";
+
+    deckLabel.textContent =
+        "SPECIAL CARD";
+
+    // Wachten zodat de speler de kaart kan bekijken.
+
+    await new Promise(resolve => {
+
+        setTimeout(
+            resolve,
+            SPECIAL_CARD_DISPLAY_DURATION
+        );
+
+    });
+
+    // Automatisch het volledige deck opnieuw schudden.
+
+    console.log(
+        "[DUCKS OR DRINK] Automatische volledige herschudding gestart."
+    );
+
+    await shuffleDeck();
 
 }
 
@@ -553,10 +610,7 @@ async function drawNextCard() {
         flyingCard.remove();
 
 
-        // =====================================
-        // BELANGRIJKE CORRECTIE
-        // VOLLEDIGE STAPEL VERBERGEN
-        // =====================================
+        // VOLLEDIGE STAPEL VERBERGEN.
 
         deckScene.classList.add("hidden");
 
@@ -635,10 +689,21 @@ async function drawNextCard() {
     // INSTRUCTIE BIJWERKEN
     // =========================================
 
-    instruction.textContent =
-        currentIndex < TOTAL_CARDS
-            ? "CLICK THE CARD FOR THE NEXT CHALLENGE"
-            : "FINAL CARD!";
+    const specialCard = isSpecialCard(cardNumber);
+
+    if (specialCard) {
+
+        instruction.textContent =
+            "SPECIAL CARD!";
+
+    } else {
+
+        instruction.textContent =
+            currentIndex < TOTAL_CARDS
+                ? "CLICK THE CARD FOR THE NEXT CHALLENGE"
+                : "FINAL CARD!";
+
+    }
 
 
     // Wachten tot de omdraaiing voltooid is.
@@ -649,6 +714,33 @@ async function drawNextCard() {
 
     });
 
+
+    // =========================================
+    // SPECIALE KAART
+    // =========================================
+
+    if (specialCard) {
+
+        // De kaart blijft volledig zichtbaar.
+        // De speler kan ze niet wegklikken.
+
+        drawCard.classList.remove("interactive");
+
+        // Animatie als bezig markeren zodat
+        // extra klikken niets kunnen starten.
+
+        await handleSpecialCard(cardNumber);
+
+        isAnimating = false;
+
+        return;
+
+    }
+
+
+    // =========================================
+    // NORMALE KAART
+    // =========================================
 
     // Kaart opnieuw aanklikbaar maken.
 
