@@ -6,7 +6,7 @@
 // 3D CARD GAME ENGINE
 // =============================================
 
-const TOTAL_CARDS = 50;
+const TOTAL_CARDS = 61;
 
 const CARD_BACK = "cards/back.png";
 
